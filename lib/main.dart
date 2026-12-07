@@ -1,6 +1,7 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:hive_flutter/adapters.dart';
 import 'package:provider/provider.dart';
 import 'package:silent_talk/constants/api_consts.dart';
@@ -26,6 +27,7 @@ import 'dart:io';
 void main() async {
   final keys = Keys();
   WidgetsFlutterBinding.ensureInitialized();
+  await dotenv.load(fileName: ".env");
   await Hive.initFlutter();
   await Hive.openBox('theme');
   await Hive.openBox('auth');
@@ -45,6 +47,8 @@ void main() async {
     ),
   );
   await NotificationHandler.initialize();
+
+
   // Handle background notifications (app running in the background)
   FirebaseMessaging.onBackgroundMessage(
     NotificationHandler.firebaseMessagingBackgroundHandler,

@@ -1,19 +1,20 @@
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+
 class Keys {
-  final apiKey =
-      "Bearer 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";
-  final endPoint = '/chat/completions';
-  final baseUrl = "https://openrouter.ai/api/v1";
-  final modelName = "inclusionai/ling-3.0-flash-fin:free";
-  final firebaseApiKey = "AIzaSyAwMCb9JOyl-8RCA6iPxnGlVw89AajFilc";
-  final firebaseIos = "1:156704193316:ios:8f808066187c855d3211b1";
-  final firebaseAndroid = "1:156704193316:android:12088ea8a9934d143211b1";
+  final apiKey = dotenv.env['API_KEY'] ?? '';
+  final endPoint = dotenv.env['END_POINT'] ?? '';
+  final baseUrl = dotenv.env['BASE_URL'] ?? '';
+  final modelName = dotenv.env['MODEL_NAME'] ?? '';
+  final firebaseApiKey = dotenv.env['FIREBASE_API_KEY'] ?? '';
+  final firebaseIos = dotenv.env['FIREBASE_IOS'] ?? '';
+
+  final firebaseAndroid = dotenv.env['FIREBASE_ANDROID'] ?? '';
 
   // final supabaseUrl='https://qvcdgtjxkmmtmklgffyk.supabase.co';
   // final supabaseKey='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF2Y2RndGp4a21tdG1rbGdmZnlrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjAyMTA4ODcsImV4cCI6MjA3NTc4Njg4N30.5AyA6GGTPWCmvFtVsdvdnVXy_4m_xfxq6F8Sdz9uAtI';
-  final supabaseUrl = 'https://beubjhdpxtiljhaumhss.supabase.co';
+  final supabaseUrl = dotenv.env['SUPABASE_URL'] ?? '';
 
-  final supabaseKey =
-      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJldWJqaGRweHRpbGpoYXVtaHNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3ODExNzgsImV4cCI6MjA5NzM1NzE3OH0._d6r_4v0UXgEQHEeVq9fFj1wVgELRg_E7FsmPDEqeas";
+  final supabaseKey = dotenv.env['SUPABASE_KEY'] ?? '';
 
-  final googleMapKey = "AIzaSyA7Hi82BXzseAJZAlfLgxE5VGYCs-rV924";
+  final googleMapKey = dotenv.env['GOOGLE_MAP_KEY'] ?? '';
 }

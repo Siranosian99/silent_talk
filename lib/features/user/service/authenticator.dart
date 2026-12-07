@@ -71,8 +71,7 @@ class AuthenticatorService {
           throw Exception('The email address is not valid.');
         case 'weak-password':
           throw Exception('The password is too weak.');
-        default:
-          throw Exception('Authentication error: ${e.message}');
+
       }
     } catch (e) {
       throw Exception('An unexpected error occurred: $e');
